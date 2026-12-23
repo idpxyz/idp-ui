@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@idpxyz/ui-utils';
 import { X } from 'lucide-react';
@@ -36,13 +37,20 @@ const Tag = React.forwardRef<HTMLSpanElement, TagProps>(
     <span ref={ref} className={cn(tagVariants({ variant, size, className }))} {...props}>
       {children}
       {onRemove && (
-        <button onClick={onRemove} className="ml-0.5 hover:opacity-70 transition-opacity" aria-label="Remove tag">
-          <X size={12} />
-        </button>
+        <TagRemoveButton onClick={onRemove} />
       )}
     </span>
   )
 );
 Tag.displayName = 'Tag';
+
+function TagRemoveButton({ onClick }: { onClick: () => void }) {
+  const m = useUIMessages();
+  return (
+    <button onClick={onClick} className="ml-0.5 hover:opacity-70 transition-opacity" aria-label={m.removeTag}>
+      <X size={12} />
+    </button>
+  );
+}
 
 export { Tag, tagVariants };

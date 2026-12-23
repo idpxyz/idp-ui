@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { AlertTriangle, CheckCircle2, HelpCircle, Info } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Button, type ButtonProps } from './button';
@@ -107,8 +108,8 @@ export function ConfirmDialog({
   open,
   title,
   message,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   tone = 'warning',
   onConfirm,
   onCancel,
@@ -118,6 +119,9 @@ export function ConfirmDialog({
   extraContent,
   renderFooter,
 }: ConfirmDialogProps) {
+  const m = useUIMessages();
+  confirmLabel ??= m.confirm;
+  cancelLabel ??= m.cancel;
   const { Icon, iconWrap, confirmVariant } = toneParts(tone);
   const [pending, setPending] = React.useState(false);
 

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { cn } from '@idpxyz/ui-utils';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 
@@ -66,6 +67,7 @@ function PageJumpControl({
   totalPages: number;
   onGo: (p: number) => void;
 }) {
+  const m = useUIMessages();
   const [open, setOpen] = React.useState(false);
   const [draft, setDraft] = React.useState(String(page));
 
@@ -120,7 +122,7 @@ function PageJumpControl({
             }}
           >
             <label className="text-[11px] text-idpxyz-textMuted" htmlFor="pagination-page-jump">
-              Page (1–{totalPages})
+              {m.pagination.jumpLabel(totalPages)}
             </label>
             <Input
               id="pagination-page-jump"
@@ -132,7 +134,7 @@ function PageJumpControl({
               className="h-6 border-0 bg-transparent px-1 shadow-none focus-visible:ring-1 focus-visible:ring-idpxyz-accent/30"
             />
             <Button type="submit" variant="secondary" size="sm" className="w-full">
-              Go
+              {m.go}
             </Button>
           </form>
         </PopoverContent>
@@ -143,7 +145,7 @@ function PageJumpControl({
   return (
     <div className="flex items-center gap-1 px-0.5">
       <Select value={String(page)} onValueChange={(v) => onGo(Number(v))}>
-        <SelectTrigger size="sm" className={pageSelectTriggerClass} aria-label={`Page (${page} of ${totalPages})`}>
+        <SelectTrigger size="sm" className={pageSelectTriggerClass} aria-label={m.pagination.pageOf(page, totalPages)}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent position="popper" sideOffset={4} align="center">
@@ -200,6 +202,7 @@ function Pagination({
   onPageSizeChange,
   hideControlsWhenEmpty = false,
 }: PaginationProps) {
+  const m = useUIMessages();
   const totalPages = total === 0 ? 0 : Math.max(1, Math.ceil(total / pageSize));
   const from = total === 0 ? 0 : Math.min((page - 1) * pageSize + 1, total);
   const to = total === 0 ? 0 : Math.min(page * pageSize, total);
@@ -218,16 +221,16 @@ function Pagination({
 
   const summary = (
     <span className="tabular-nums">
-      {from}–{to} <span className="text-idpxyz-textMuted">of</span> {total}
+      {from}–{to} <span className="text-idpxyz-textMuted">{m.pagination.of}</span> {total}
     </span>
   );
 
   const navFirstLast = (
     <>
-      <PaginationIconButton onClick={() => go(1)} disabled={!canPrev} aria-label="First page">
+      <PaginationIconButton onClick={() => go(1)} disabled={!canPrev} aria-label={m.pagination.first}>
         <ChevronsLeft size={12} />
       </PaginationIconButton>
-      <PaginationIconButton onClick={() => go(page - 1)} disabled={!canPrev} aria-label="Previous page">
+      <PaginationIconButton onClick={() => go(page - 1)} disabled={!canPrev} aria-label={m.pagination.previous}>
         <ChevronLeft size={12} />
       </PaginationIconButton>
     </>
@@ -235,10 +238,10 @@ function Pagination({
 
   const navNextLast = (
     <>
-      <PaginationIconButton onClick={() => go(page + 1)} disabled={!canNext} aria-label="Next page">
+      <PaginationIconButton onClick={() => go(page + 1)} disabled={!canNext} aria-label={m.pagination.next}>
         <ChevronRight size={12} />
       </PaginationIconButton>
-      <PaginationIconButton onClick={() => go(totalPages)} disabled={!canNext} aria-label="Last page">
+      <PaginationIconButton onClick={() => go(totalPages)} disabled={!canNext} aria-label={m.pagination.last}>
         <ChevronsRight size={12} />
       </PaginationIconButton>
     </>
@@ -246,7 +249,7 @@ function Pagination({
 
   const pageNumbers =
     totalPages > 0 ? (
-      <div className="flex items-center gap-0.5" role="group" aria-label="Pages">
+      <div className="flex items-center gap-0.5" role="group" aria-label={m.pagination.pages}>
         {getPaginationPageItems(page, totalPages).map((item, i) =>
           item === 'ellipsis' ? (
             <span
@@ -267,7 +270,7 @@ function Pagination({
                   ? 'font-medium text-idpxyz-text underline decoration-idpxyz-border underline-offset-2'
                   : 'text-idpxyz-textMuted hover:bg-transparent hover:text-idpxyz-text'
               )}
-              aria-label={`Page ${item}`}
+              aria-label={m.pagination.page(item)}
               aria-current={item === page ? 'page' : undefined}
             >
               {item}
@@ -280,9 +283,9 @@ function Pagination({
   const pageSizeSelect =
     showPageSize && onPageSizeChange ? (
       <div className="flex items-center gap-2">
-        <span className="text-idpxyz-textMuted">Rows</span>
+        <span className="text-idpxyz-textMuted">{m.pagination.rows}</span>
         <Select value={String(pageSize)} onValueChange={(v) => onPageSizeChange(Number(v))}>
-          <SelectTrigger size="sm" className={cn(paginationSelectInline, 'min-w-[4rem] shrink-0')} aria-label="Rows per page">
+          <SelectTrigger size="sm" className={cn(paginationSelectInline, 'min-w-[4rem] shrink-0')} aria-label={m.pagination.rowsPerPage}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -301,7 +304,7 @@ function Pagination({
   if (variant === 'minimal') {
     return (
       <nav
-        aria-label="Pagination"
+        aria-label={m.pagination.label}
         className={cn(
           'flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] text-idpxyz-textMuted',
           className
@@ -310,10 +313,10 @@ function Pagination({
         <div className="flex min-w-0 flex-wrap items-center gap-3">
           {!hideNav && (
             <div className="flex items-center gap-1">
-              <PaginationIconButton onClick={() => go(page - 1)} disabled={!canPrev} aria-label="Previous page">
+              <PaginationIconButton onClick={() => go(page - 1)} disabled={!canPrev} aria-label={m.pagination.previous}>
                 <ChevronLeft size={12} />
               </PaginationIconButton>
-              <PaginationIconButton onClick={() => go(page + 1)} disabled={!canNext} aria-label="Next page">
+              <PaginationIconButton onClick={() => go(page + 1)} disabled={!canNext} aria-label={m.pagination.next}>
                 <ChevronRight size={12} />
               </PaginationIconButton>
             </div>
@@ -328,7 +331,7 @@ function Pagination({
   if (variant === 'numbered') {
     return (
       <nav
-        aria-label="Pagination"
+        aria-label={m.pagination.label}
         className={cn('flex flex-wrap items-center justify-center gap-3 text-[11px] text-idpxyz-textMuted', className)}
       >
         {!hideNav && (
@@ -345,7 +348,7 @@ function Pagination({
   if (variant === 'table') {
     return (
       <nav
-        aria-label="Pagination"
+        aria-label={m.pagination.label}
         className={cn(
           'flex flex-wrap items-center justify-between gap-4 text-[11px] text-idpxyz-textMuted',
           className
@@ -369,7 +372,7 @@ function Pagination({
   /* simple */
   return (
     <nav
-      aria-label="Pagination"
+      aria-label={m.pagination.label}
       className={cn('flex flex-wrap items-center justify-between gap-4 text-[11px] text-idpxyz-textMuted', className)}
     >
       {summary}

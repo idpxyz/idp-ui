@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { cn } from '@idpxyz/ui-utils';
@@ -85,10 +86,11 @@ const DialogDescription = React.forwardRef<
 DialogDescription.displayName = DialogPrimitive.Description.displayName;
 
 function DialogClose({ onClose, className }: { onClose?: () => void; className?: string }) {
+  const m = useUIMessages();
   return (
     <DialogPrimitive.Close
       className={cn('p-1 rounded hover:bg-idpxyz-hover text-idpxyz-textMuted', className)}
-      aria-label="Close dialog"
+      aria-label={m.closeDialog}
       onClick={() => onClose?.()}
     >
       <X size={16} />

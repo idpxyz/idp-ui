@@ -10,7 +10,7 @@ import {
   ChevronRight,
   ChevronDown,
 } from 'lucide-react';
-import { Button } from '@idpxyz/ui-primitives';
+import { Button, useUIMessages } from '@idpxyz/ui-primitives';
 import {
   runWorkspaceNavigationGuard,
   type WorkspaceNavigationGuard,
@@ -119,6 +119,7 @@ export default function EditorGroup({
   preserveInactiveTabContent = false,
   onTabMoveBetweenGroups,
 }: EditorGroupProps) {
+  const m = useUIMessages();
   const [menuOpen, setMenuOpen] = useState(false);
   const [tabListOpen, setTabListOpen] = useState(false);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -207,7 +208,7 @@ export default function EditorGroup({
               variant="ghost"
               size="icon"
               className="w-[24px] h-full rounded-none shrink-0 border-r border-idpxyz-tabBorder"
-              title="Scroll tabs left"
+              title={m.workspace.scrollTabsLeft}
             >
               <ChevronLeft size={14} />
             </Button>
@@ -277,7 +278,7 @@ export default function EditorGroup({
                 })()}
                 {getTabIcon(tab.id)}
                 {tab.pinned && (
-                  <span className="text-idpxyz-accent text-[10px] mr-1 shrink-0" title="Pinned">{'\u25CF'}</span>
+                  <span className="text-idpxyz-accent text-[10px] mr-1 shrink-0" title={m.workspace.pinned}>{'\u25CF'}</span>
                 )}
                 <span className="min-w-0 flex-1 truncate whitespace-nowrap mr-2">
                   {tab.name}
@@ -336,7 +337,7 @@ export default function EditorGroup({
               variant="ghost"
               size="icon"
               className="w-[24px] h-full rounded-none shrink-0 border-l border-idpxyz-tabBorder"
-              title="Scroll tabs right"
+              title={m.workspace.scrollTabsRight}
             >
               <ChevronRight size={14} />
             </Button>
@@ -350,7 +351,7 @@ export default function EditorGroup({
                 variant="ghost"
                 size="icon"
                 className="w-[28px] h-full rounded-none border-l border-idpxyz-tabBorder"
-                title="Open tabs list"
+                title={m.workspace.openTabsList}
               >
                 <ChevronDown size={14} />
               </Button>
@@ -401,7 +402,7 @@ export default function EditorGroup({
                 onClick={(e) => { e.stopPropagation(); onSplitRight(); }}
                 variant="ghost"
                 size="icon"
-                title="Split Editor Right (Ctrl+\)"
+                title={m.workspace.splitRightShortcut}
               >
                 <SplitSquareHorizontal size={15} />
               </Button>
@@ -410,7 +411,7 @@ export default function EditorGroup({
                   onClick={(e) => { e.stopPropagation(); setMenuOpen(!menuOpen); }}
                   variant="ghost"
                   size="icon"
-                  title="More Actions..."
+                  title={m.workspace.moreActions}
                 >
                   <MoreHorizontal size={15} />
                 </Button>
@@ -425,7 +426,7 @@ export default function EditorGroup({
                         className="flex w-full flex-nowrap items-center gap-2 h-auto justify-start rounded-none px-3 py-1.5 text-[12px] whitespace-nowrap"
                       >
                         <SplitSquareHorizontal size={14} className="shrink-0" />
-                        <span className="min-w-0 flex-1 text-left">Split Editor Right</span>
+                        <span className="min-w-0 flex-1 text-left">{m.workspace.splitRight}</span>
                         <span className="shrink-0 text-idpxyz-textMuted text-[11px] tabular-nums">
                           {'Ctrl+\\'}
                         </span>
@@ -437,7 +438,7 @@ export default function EditorGroup({
                         className="flex w-full flex-nowrap items-center gap-2 h-auto justify-start rounded-none px-3 py-1.5 text-[12px] whitespace-nowrap"
                       >
                         <FlipVertical2 size={14} className="shrink-0" />
-                        <span className="min-w-0 flex-1 text-left">Split Editor Down</span>
+                        <span className="min-w-0 flex-1 text-left">{m.workspace.splitDown}</span>
                         <span className="shrink-0 text-idpxyz-textMuted text-[11px] whitespace-nowrap tabular-nums">
                           {'Ctrl+K\u00A0Ctrl+\\'}
                         </span>

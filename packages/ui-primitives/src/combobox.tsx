@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import { cn } from '@idpxyz/ui-utils';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
@@ -32,14 +33,18 @@ function Combobox({
   options,
   value,
   onValueChange,
-  placeholder = 'Select…',
-  searchPlaceholder = 'Search…',
-  emptyText = 'No results.',
+  placeholder,
+  searchPlaceholder,
+  emptyText,
   disabled,
   className,
   triggerClassName,
   size = 'default',
 }: ComboboxProps) {
+  const m = useUIMessages();
+  placeholder ??= m.select.placeholder;
+  searchPlaceholder ??= m.select.searchPlaceholder;
+  emptyText ??= m.select.empty;
   const [open, setOpen] = React.useState(false);
   /** cmdk keyboard highlight — sync to form `value` when opening so focus row matches the checkmark */
   const [highlightedValue, setHighlightedValue] = React.useState('');

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Command, Search } from 'lucide-react';
-import { Input, Button } from '@idpxyz/ui-primitives';
+import { Input, Button, useUIMessages } from '@idpxyz/ui-primitives';
 
 export interface CommandPaletteAction {
   id: string;
@@ -26,6 +26,7 @@ function groupLabel(group: CommandPaletteAction['group']) {
 }
 
 export default function CommandPalette({ open, onClose, actions }: CommandPaletteProps) {
+  const m = useUIMessages();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -87,7 +88,7 @@ export default function CommandPalette({ open, onClose, actions }: CommandPalett
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Type a command or search object ID..."
+              placeholder={m.workspace.commandPlaceholder}
               className="h-8 border-0 bg-transparent px-0 text-[13px] focus-visible:ring-0"
             />
             <span className="rounded bg-idpxyz-hover px-1.5 py-0.5 text-[10px] text-idpxyz-textMuted">ESC</span>
@@ -95,7 +96,7 @@ export default function CommandPalette({ open, onClose, actions }: CommandPalett
 
           <div className="max-h-[430px] overflow-y-auto p-1.5">
             {filtered.length === 0 ? (
-              <div className="px-3 py-8 text-center text-[12px] text-idpxyz-textMuted">No commands found</div>
+              <div className="px-3 py-8 text-center text-[12px] text-idpxyz-textMuted">{m.workspace.noCommands}</div>
             ) : (
               filtered.map((item, idx) => {
                 const Icon = item.icon || ArrowUpRight;

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { cn } from '@idpxyz/ui-utils';
 import { ArrowUp, ArrowDown, ArrowUpDown, Search } from 'lucide-react';
 
@@ -48,6 +49,7 @@ function DataGrid<T extends Record<string, unknown>>({
   searchable = false,
   pageSize = 0,
 }: DataGridProps<T>) {
+  const m = useUIMessages();
   const [sortKey, setSortKey] = React.useState<string | null>(null);
   const [sortDir, setSortDir] = React.useState<SortDir>(null);
   const [search, setSearch] = React.useState('');
@@ -96,7 +98,7 @@ function DataGrid<T extends Record<string, unknown>>({
             <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-idpxyz-textMuted" />
             <input
               type="text"
-              placeholder="Search..."
+              placeholder={m.dataGrid.search}
               value={search}
               onChange={(e) => { setSearch(e.target.value); setPage(1); }}
               className="w-full pl-7 pr-2 py-1 text-[12px] bg-idpxyz-input border border-idpxyz-border rounded text-idpxyz-text placeholder:text-idpxyz-textMuted focus:outline-none focus:ring-1 focus:ring-idpxyz-accent/40"
@@ -159,11 +161,11 @@ function DataGrid<T extends Record<string, unknown>>({
       </div>
       {pageSize > 0 && totalPages > 1 && (
         <div className="flex items-center justify-between px-3 py-2 border-t border-idpxyz-border bg-idpxyz-sidebar text-[11px] text-idpxyz-textMuted">
-          <span>{total} total</span>
+          <span>{m.dataGrid.total(total)}</span>
           <div className="flex items-center gap-1">
-            <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-1.5 py-0.5 rounded hover:bg-idpxyz-hover disabled:opacity-30">Prev</button>
+            <button disabled={page <= 1} onClick={() => setPage(p => p - 1)} className="px-1.5 py-0.5 rounded hover:bg-idpxyz-hover disabled:opacity-30">{m.dataGrid.previous}</button>
             <span className="px-2 font-normal tabular-nums">{page}/{totalPages}</span>
-            <button disabled={page >= totalPages} onClick={() => setPage(p => p + 1)} className="px-1.5 py-0.5 rounded hover:bg-idpxyz-hover disabled:opacity-30">Next</button>
+            <button disabled={page >= totalPages} onClick={() => setPage(p => p + 1)} className="px-1.5 py-0.5 rounded hover:bg-idpxyz-hover disabled:opacity-30">{m.dataGrid.next}</button>
           </div>
         </div>
       )}

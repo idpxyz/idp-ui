@@ -14,7 +14,7 @@ import {
   MapPin,
   ShoppingCart,
 } from 'lucide-react';
-import { Button } from '@idpxyz/ui-primitives';
+import { Button, useUIMessages } from '@idpxyz/ui-primitives';
 import { ShellColumnEdgeTitle } from './ShellColumnEdge';
 
 export interface RecentObject {
@@ -113,6 +113,7 @@ export default function TitleBar({
   userMenuItems,
   onUserMenuSelect,
 }: TitleBarProps) {
+  const m = useUIMessages();
   const filters = scopeFilters ?? DEFAULT_SCOPE_FILTERS;
   const [recentOpen, setRecentOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -155,10 +156,10 @@ export default function TitleBar({
         <div
           className="flex items-center gap-1.5 bg-idpxyz-sidebar/60 border border-idpxyz-border rounded px-2 py-0.5 min-w-[280px] cursor-pointer hover:bg-idpxyz-sidebar"
           onClick={onOpenCommandPalette}
-          title="Open Command Palette"
+          title={m.workspace.commandPalette}
         >
           <Search size={12} className="text-idpxyz-textMuted shrink-0" />
-          <span className="text-[12px] text-idpxyz-textMuted flex-1">Search shipments, orders, cases...</span>
+          <span className="text-[12px] text-idpxyz-textMuted flex-1">{m.workspace.searchHint}</span>
           <span className="text-[10px] text-idpxyz-textMuted bg-idpxyz-hover px-1 rounded flex items-center gap-1">
             <Command size={10} />
             <span>K</span>
@@ -198,7 +199,7 @@ export default function TitleBar({
             variant="ghost"
             size="icon"
             className="h-full w-[36px] rounded-none"
-            title="Recent Objects"
+            title={m.workspace.recentObjects}
           >
             <Clock size={15} />
           </Button>
@@ -206,9 +207,9 @@ export default function TitleBar({
             <>
               <div className="fixed inset-0 z-40" onClick={() => setRecentOpen(false)} />
               <div className="absolute right-0 top-full mt-0.5 z-50 bg-idpxyz-sidebar border border-idpxyz-border rounded shadow-lg py-1 min-w-[240px] max-h-[300px] overflow-y-auto">
-                <div className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-idpxyz-textMuted font-semibold border-b border-idpxyz-border">Recent Objects</div>
+                <div className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-idpxyz-textMuted font-semibold border-b border-idpxyz-border">{m.workspace.recentObjects}</div>
                 {recentObjects.length === 0 ? (
-                  <div className="px-3 py-3 text-[12px] text-idpxyz-textMuted text-center">No recent objects</div>
+                  <div className="px-3 py-3 text-[12px] text-idpxyz-textMuted text-center">{m.workspace.noRecentObjects}</div>
                 ) : (
                   recentObjects.slice(0, 10).map((obj) => {
                     const Icon = recentTypeIcons[obj.type] || Truck;
@@ -236,7 +237,7 @@ export default function TitleBar({
           variant="ghost"
           size="icon"
           className="h-full w-[36px] rounded-none relative"
-          title="Alert Center"
+          title={m.workspace.alertCenter}
         >
           <Bell size={15} />
           {onAlertsClick ? (
@@ -261,7 +262,7 @@ export default function TitleBar({
           className={`h-full w-[36px] rounded-none ${
             bottomPanelVisible ? 'text-idpxyz-text' : 'text-idpxyz-textMuted'
           }`}
-          title="Toggle Bottom Panel"
+          title={m.workspace.toggleBottomPanel}
         >
           <PanelBottom size={16} />
         </Button>
@@ -272,7 +273,7 @@ export default function TitleBar({
           className={`h-full w-[36px] rounded-none ${
             rightSidebarVisible ? 'text-idpxyz-text' : 'text-idpxyz-textMuted'
           }`}
-          title="Toggle Right Sidebar"
+          title={m.workspace.toggleRightSidebar}
         >
           <PanelRight size={16} />
         </Button>
@@ -283,7 +284,7 @@ export default function TitleBar({
             variant="ghost"
             size="sm"
             className="h-full rounded-none px-2 text-idpxyz-textMuted hover:text-idpxyz-text"
-            title="User Menu"
+            title={m.workspace.userMenu}
           >
             <User size={14} />
             <span className="text-[11px]">{userLabel}</span>

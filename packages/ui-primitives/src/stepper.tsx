@@ -1,6 +1,7 @@
 'use client';
 
 import { cn } from '@idpxyz/ui-utils';
+import { useUIMessages } from './messages';
 import { Check } from 'lucide-react';
 
 interface Step {
@@ -18,12 +19,13 @@ interface StepperProps {
 }
 
 function Stepper({ steps, currentStep, className, orientation = 'horizontal' }: StepperProps) {
+  const m = useUIMessages();
   if (orientation === 'vertical') {
     return <VerticalStepper steps={steps} currentStep={currentStep} className={className} />;
   }
 
   return (
-    <nav aria-label="Progress" className={cn('w-full', className)}>
+    <nav aria-label={m.progress} className={cn('w-full', className)}>
       <div className="relative flex items-start justify-between">
         {steps.map((step, i) => {
           const status = i < currentStep ? 'complete' : i === currentStep ? 'current' : 'upcoming';
@@ -75,8 +77,9 @@ function Stepper({ steps, currentStep, className, orientation = 'horizontal' }: 
 }
 
 function VerticalStepper({ steps, currentStep, className }: { steps: Step[]; currentStep: number; className?: string }) {
+  const m = useUIMessages();
   return (
-    <nav aria-label="Progress" className={cn('', className)}>
+    <nav aria-label={m.progress} className={cn('', className)}>
       {steps.map((step, i) => {
         const status = i < currentStep ? 'complete' : i === currentStep ? 'current' : 'upcoming';
         return (

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@idpxyz/ui-utils';
 import { AlertCircle, CheckCircle2, Info, AlertTriangle, X } from 'lucide-react';
@@ -34,6 +35,7 @@ interface AlertProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<
 
 const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
   ({ className, variant = 'info', title, onDismiss, children, ...props }, ref) => {
+    const m = useUIMessages();
     const Icon = iconMap[variant!];
     return (
       <div ref={ref} role="alert" className={cn(alertVariants({ variant, className }))} {...props}>
@@ -43,7 +45,7 @@ const Alert = React.forwardRef<HTMLDivElement, AlertProps>(
           <div className="opacity-90">{children}</div>
         </div>
         {onDismiss && (
-          <button onClick={onDismiss} className="shrink-0 p-0.5 rounded hover:opacity-70" aria-label="Dismiss">
+          <button onClick={onDismiss} className="shrink-0 p-0.5 rounded hover:opacity-70" aria-label={m.dismiss}>
             <X size={14} />
           </button>
         )}

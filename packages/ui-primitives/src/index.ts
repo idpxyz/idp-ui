@@ -153,3 +153,4 @@ export {
   fieldsToJsonSchema,
   jsonSchemaToFields,
 } from './json-schema-editor';
+export { UIMessagesProvider, useUIMessages, enUS, zhCN, type UIMessages } from './messages';

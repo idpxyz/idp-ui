@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import * as LucideIcons from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import * as Flags from 'country-flag-icons/react/3x2';
@@ -90,7 +91,9 @@ export interface IconPickerProps {
 const PAGE_SIZE = 150;
 type Tab = 'icons' | 'flags';
 
-function IconPicker({ value, onChange, placeholder = 'Search icons...', className }: IconPickerProps) {
+function IconPicker({ value, onChange, placeholder, className }: IconPickerProps) {
+  const m = useUIMessages();
+  placeholder ??= m.iconPicker.searchIcons;
   const [expanded, setExpanded] = React.useState(false);
   const [tab, setTab] = React.useState<Tab>(() => (value && isFlag(value) ? 'flags' : 'icons'));
   const [search, setSearch] = React.useState('');
@@ -198,7 +201,7 @@ function IconPicker({ value, onChange, placeholder = 'Search icons...', classNam
             className="h-7 text-[11px]"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={tab === 'icons' ? placeholder : 'Search country...'}
+            placeholder={tab === 'icons' ? placeholder : m.iconPicker.searchCountry}
             autoFocus
           />
 

@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { Combobox, type ComboboxProps } from '@idpxyz/ui-primitives';
+import { Combobox, type ComboboxProps, useUIMessages } from '@idpxyz/ui-primitives';
 
 /** ISO 3166-1 alpha-2 code + display label (any language). Data is always injected by the app. */
 export interface CountryOption {
@@ -21,7 +21,10 @@ export type CountrySelectProps = Omit<ComboboxProps, 'options' | 'value' | 'onVa
  * Searchable country picker — thin shell over {@link Combobox}. Pass `options` from your BFF/config;
  * do **not** ship a full world list inside the design system.
  */
-function CountrySelect({ options, searchPlaceholder = 'Search country…', placeholder = 'Select country…', ...rest }: CountrySelectProps) {
+function CountrySelect({ options, searchPlaceholder, placeholder, ...rest }: CountrySelectProps) {
+  const m = useUIMessages();
+  searchPlaceholder ??= m.patterns.searchCountry;
+  placeholder ??= m.patterns.selectCountry;
   const comboboxOptions = React.useMemo(
     () => options.map((o) => ({ value: o.code, label: o.label, disabled: o.disabled })),
     [options]

@@ -1,5 +1,6 @@
 import { AlertTriangle, FileSearch, Lock, DatabaseZap, RefreshCw } from 'lucide-react';
 import { Button } from './button';
+import { useUIMessages } from './messages';
 
 interface BaseStateProps {
   title: string;
@@ -27,73 +28,79 @@ function StateShell({ icon, title, description, actionLabel, onAction }: BaseSta
   );
 }
 
-export function LoadingState({ title = 'Loading workspace...', description = 'Preparing data and layout.' }: Partial<BaseStateProps>) {
+export function LoadingState({ title, description }: Partial<BaseStateProps>) {
+  const m = useUIMessages();
   return (
     <StateShell
       icon={<RefreshCw size={18} className="animate-spin" />}
-      title={title}
-      description={description}
+      title={title ?? m.pageStates.loadingTitle}
+      description={description ?? m.pageStates.loadingDescription}
     />
   );
 }
 
 export function FilteredEmptyState({ onReset }: { onReset?: () => void }) {
+  const m = useUIMessages();
   return (
     <StateShell
       icon={<FileSearch size={18} />}
-      title="No matching results"
-      description="No records match current filters. Adjust filters or clear them to continue."
-      actionLabel={onReset ? 'Clear Filters' : undefined}
+      title={m.pageStates.filteredTitle}
+      description={m.pageStates.filteredDescription}
+      actionLabel={onReset ? m.pageStates.clearFilters : undefined}
       onAction={onReset}
     />
   );
 }
 
 export function TrulyEmptyState({ title, description, onCreate }: { title?: string; description?: string; onCreate?: () => void }) {
+  const m = useUIMessages();
   return (
     <StateShell
       icon={<DatabaseZap size={18} />}
-      title={title ?? 'No records yet'}
-      description={description ?? 'There is no data available in this workspace yet.'}
-      actionLabel={onCreate ? 'Create First Record' : undefined}
+      title={title ?? m.pageStates.emptyTitle}
+      description={description ?? m.pageStates.emptyDescription}
+      actionLabel={onCreate ? m.pageStates.createFirst : undefined}
       onAction={onCreate}
     />
   );
 }
 
 export function NoPermissionState() {
+  const m = useUIMessages();
   return (
     <StateShell
       icon={<Lock size={18} />}
-      title="Permission required"
-      description="You do not have permission to view this data scope. Contact an administrator if needed."
+      title={m.pageStates.forbiddenTitle}
+      description={m.pageStates.forbiddenDescription}
     />
   );
 }
 
 export function UnavailableState({ onRetry }: { onRetry?: () => void }) {
+  const m = useUIMessages();
   return (
     <StateShell
       icon={<AlertTriangle size={18} className="text-yellow-400" />}
-      title="Data temporarily unavailable"
-      description="The data source is currently unavailable. Retry in a moment."
-      actionLabel={onRetry ? 'Retry' : undefined}
+      title={m.pageStates.unavailableTitle}
+      description={m.pageStates.unavailableDescription}
+      actionLabel={onRetry ? m.retry : undefined}
       onAction={onRetry}
     />
   );
 }
 
 export function SectionErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  const m = useUIMessages();
   return (
     <div className="rounded border border-red-500/30 bg-red-500/5 px-3 py-2 text-[12px] text-idpxyz-text">
       <div className="flex items-center gap-2 text-red-400">
         <AlertTriangle size={13} />
-        <span className="font-medium">Section failed to load</span>
+        <span className="font-medium">{m.pageStates.sectionFailed}</span>
       </div>
       <p className="mt-1 text-idpxyz-textMuted">{message}</p>
       {onRetry && (
         <Button className="mt-2" variant="outline" size="sm" onClick={onRetry}>
-          Retry
+          {m.retry}
         </Button>
       )}
     </div>
