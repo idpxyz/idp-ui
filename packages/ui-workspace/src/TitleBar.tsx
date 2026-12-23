@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   PanelLeft,
   PanelRight,
@@ -80,6 +80,8 @@ interface TitleBarProps {
   /** When provided, the user button opens this menu instead of doing nothing. */
   userMenuItems?: TitleBarUserMenuItem[];
   onUserMenuSelect?: (id: string) => void;
+  /** The product's mark in the bar's left cell, in place of the panel icon (e.g. a 24px logo symbol). */
+  brand?: ReactNode;
 }
 
 const DEFAULT_SCOPE_FILTERS: ScopeFilter[] = [
@@ -112,6 +114,7 @@ export default function TitleBar({
   userLabel = 'Ops Controller',
   userMenuItems,
   onUserMenuSelect,
+  brand,
 }: TitleBarProps) {
   const m = useUIMessages();
   const filters = scopeFilters ?? DEFAULT_SCOPE_FILTERS;
@@ -124,7 +127,7 @@ export default function TitleBar({
       {/* Left — app menu (logistics shell style) */}
       <div className="flex items-center h-full min-w-0">
         <div className="w-[52px] shrink-0 flex items-center justify-center h-full relative">
-          <PanelLeft size={16} className="text-idpxyz-textMuted" />
+          {brand ?? <PanelLeft size={16} className="text-idpxyz-textMuted" />}
           <ShellColumnEdgeTitle />
         </div>
         {menuItems.length > 0 && (
