@@ -75,6 +75,15 @@ export interface UIMessages {
     paletteNavigation: string;
     paletteObjects: string;
     paletteActions: string;
+    closeTab: string;
+    closeOtherTabs: string;
+    closeTabsToRight: string;
+    closeAllTabs: string;
+    reopenClosedTab: string;
+    copyTabId: string;
+    listDensity: string;
+    densityCompact: string;
+    densityComfortable: string;
   };
   patterns: { unit: string; parcelDimensions: string; searchCountry: string; selectCountry: string };
 }
@@ -147,6 +156,15 @@ export const enUS: UIMessages = {
     paletteNavigation: 'Navigation',
     paletteObjects: 'Objects',
     paletteActions: 'Actions',
+    closeTab: 'Close',
+    closeOtherTabs: 'Close Others',
+    closeTabsToRight: 'Close to the Right',
+    closeAllTabs: 'Close All',
+    reopenClosedTab: 'Reopen Closed Tab',
+    copyTabId: 'Copy Tab ID',
+    listDensity: 'List density',
+    densityCompact: 'Compact',
+    densityComfortable: 'Comfortable',
   },
   patterns: {
     unit: 'Unit',
@@ -224,6 +242,15 @@ export const zhCN: UIMessages = {
     paletteNavigation: '导航',
     paletteObjects: '对象',
     paletteActions: '操作',
+    closeTab: '关闭',
+    closeOtherTabs: '关闭其他标签',
+    closeTabsToRight: '关闭右侧标签',
+    closeAllTabs: '关闭全部标签',
+    reopenClosedTab: '重新打开关闭的标签',
+    copyTabId: '复制标签编号',
+    listDensity: '列表密度',
+    densityCompact: '紧凑',
+    densityComfortable: '舒适',
   },
   patterns: {
     unit: '单位',
