@@ -83,7 +83,9 @@ export const semanticByTheme: Record<ThemeMode, Record<string, string>> = {
     'bg.backdrop.default': 'rgba(15,23,42,0.32)',
     'text.primary': '#111827',
     'text.secondary': '#334155',
-    'text.tertiary': '#64748b',
+    // #586474, not slate-500 #64748b: 4.5:1 (WCAG AA) on every light surface, the canvas #f7f8fa (4.48 before) to
+    // the selected #dbeafe (4.93)
+    'text.tertiary': '#586474',
     'text.inverse': '#ffffff',
     'text.disabled': '#94a3b8',
     'text.link': '#2563eb',

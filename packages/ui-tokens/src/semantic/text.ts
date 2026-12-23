@@ -27,7 +27,7 @@ export const textTokens = {
   light: {
     'text.primary': '#111827',
     'text.secondary': '#334155',
-    'text.tertiary': '#64748b',
+    'text.tertiary': '#586474', // WCAG AA on every light surface (semantic.ts)
     'text.inverse': '#ffffff',
     'text.disabled': '#94a3b8',
     'text.link': '#2563eb',
