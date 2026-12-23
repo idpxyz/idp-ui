@@ -122,7 +122,8 @@ Product Tokens
 ├── product.rulemesh.*
 ├── product.ledgermesh.*
 ├── product.phi.*
-└── product.sagapai.*
+├── product.sagapai.*
+└── product.cargopai.*
 ```
 
 ---
@@ -541,6 +542,10 @@ product.phi.accent.fg
 product.sagapai.accent
 product.sagapai.accent.subtle
 product.sagapai.accent.fg
+
+product.cargopai.accent
+product.cargopai.accent.subtle
+product.cargopai.accent.fg
 ```
 
 ## 7.2 推荐方向

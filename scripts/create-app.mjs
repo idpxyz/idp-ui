@@ -37,6 +37,7 @@ const VALID_PRODUCTS = new Set([
   'ledgermesh',
   'phi',
   'sagapai',
+  'cargopai',
 ]);
 
 function normalizePath(p) {

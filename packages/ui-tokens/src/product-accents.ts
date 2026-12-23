@@ -39,6 +39,12 @@ export const productAccent = {
     subtle: 'rgba(5,150,105,0.18)',
     fg: '#ecfdf5',
   },
+  // CargoPai (freight forwarding): the brand violet of the CargoPai brand kit V3.1; white on it is 8.16:1
+  cargopai: {
+    accent: '#3701FC',
+    subtle: 'rgba(55,1,252,0.18)',
+    fg: '#ffffff',
+  },
 } as const;
 
 export type ProductKey = keyof typeof productAccent;
