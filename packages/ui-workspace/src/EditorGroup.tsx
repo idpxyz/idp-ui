@@ -25,6 +25,8 @@ export interface Tab {
   modified?: boolean;
   riskLevel?: 'critical' | 'warning' | 'info';
   pinned?: boolean;
+  /** false: the tab cannot be closed (a home tab): no close button, no Close entry. Default true. */
+  closable?: boolean;
 }
 
 export interface EditorGroupData {
@@ -296,20 +298,24 @@ export default function EditorGroup({
                 {tab.modified && (
                   <span className="w-2 h-2 rounded-full bg-white mr-1 shrink-0" />
                 )}
-                <Button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    runNav({ kind: 'tabClose', groupId: group.id, tabId: tab.id }, () => onTabClose(tab.id));
-                  }}
-                  variant="ghost"
-                  size="icon"
-                  className={cn(
-                    'h-5 w-5 shrink-0 transition-opacity',
-                    selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
-                  )}
-                >
-                  <X size={14} />
-                </Button>
+                {tab.closable !== false && (
+                  <Button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      runNav({ kind: 'tabClose', groupId: group.id, tabId: tab.id }, () => onTabClose(tab.id));
+                    }}
+                    variant="ghost"
+                    size="icon"
+                    aria-label={`${m.workspace.closeTab} ${tab.name}`}
+                    title={m.workspace.closeTab}
+                    className={cn(
+                      'h-5 w-5 shrink-0 transition-opacity',
+                      selected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+                    )}
+                  >
+                    <X size={14} />
+                  </Button>
+                )}
               </div>
             );
             })}
@@ -465,7 +471,7 @@ export default function EditorGroup({
               className="fixed z-[61] bg-idpxyz-sidebar border border-idpxyz-border rounded shadow-xl py-1 min-w-[220px]"
               style={{ left: ctxMenu.x, top: ctxMenu.y }}
             >
-              <Button
+              {ctxTab?.closable !== false && <Button
                 onClick={() => {
                   runNav({ kind: 'tabClose', groupId: group.id, tabId: ctxMenu.tabId }, () => {
                     onTabClose(ctxMenu.tabId);
@@ -476,11 +482,11 @@ export default function EditorGroup({
                 size="sm"
                 className="group flex w-full h-auto justify-start rounded-none px-3 py-1.5 text-[12px] hover:bg-idpxyz-accent hover:text-white"
               >
-                Close
+                {m.workspace.closeTab}
                 <span className="ml-auto shrink-0 pl-2 text-[11px] text-idpxyz-textMuted group-hover:text-white/90">
                   Ctrl+F4
                 </span>
-              </Button>
+              </Button>}
               <Button
                 onClick={() => {
                   runNav(
@@ -496,7 +502,7 @@ export default function EditorGroup({
                 size="sm"
                 className="w-full h-auto justify-start rounded-none px-3 py-1.5 text-[12px] hover:bg-idpxyz-accent hover:text-white disabled:opacity-40 disabled:pointer-events-none"
               >
-                Close Others
+                {m.workspace.closeOtherTabs}
               </Button>
               <Button
                 onClick={() => {
@@ -513,7 +519,7 @@ export default function EditorGroup({
                 size="sm"
                 className="w-full h-auto justify-start rounded-none px-3 py-1.5 text-[12px] hover:bg-idpxyz-accent hover:text-white disabled:opacity-40 disabled:pointer-events-none"
               >
-                Close to the Right
+                {m.workspace.closeTabsToRight}
               </Button>
               <Button
                 onClick={() => {
@@ -526,7 +532,7 @@ export default function EditorGroup({
                 size="sm"
                 className="group flex w-full h-auto justify-start rounded-none px-3 py-1.5 text-[12px] hover:bg-idpxyz-accent hover:text-white"
               >
-                Close All
+                {m.workspace.closeAllTabs}
                 <span className="ml-auto shrink-0 pl-2 text-[11px] text-idpxyz-textMuted group-hover:text-white/90">
                   Ctrl+K W
                 </span>
@@ -546,7 +552,7 @@ export default function EditorGroup({
                 size="sm"
                 className="group flex w-full h-auto justify-start rounded-none px-3 py-1.5 text-[12px] hover:bg-idpxyz-accent hover:text-white"
               >
-                Reopen Closed Tab
+                {m.workspace.reopenClosedTab}
                 <span className="ml-auto shrink-0 pl-2 text-[11px] text-idpxyz-textMuted group-hover:text-white/90">
                   Ctrl+Shift+T
                 </span>
@@ -558,7 +564,7 @@ export default function EditorGroup({
                 size="sm"
                 className="group flex w-full h-auto justify-start rounded-none px-3 py-1.5 text-[12px] hover:bg-idpxyz-accent hover:text-white"
               >
-                Copy Tab ID
+                {m.workspace.copyTabId}
                 <span className="ml-auto shrink-0 pl-2 text-[11px] text-idpxyz-textMuted group-hover:text-white/90">
                   Shift+Alt+C
                 </span>

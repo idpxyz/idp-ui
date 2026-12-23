@@ -11,7 +11,7 @@ import {
   Rows4,
 } from 'lucide-react';
 import { useDensity } from '@idpxyz/ui-theme-runtime';
-import { Button } from '@idpxyz/ui-primitives';
+import { Button, useUIMessages } from '@idpxyz/ui-primitives';
 
 interface StatusBarProps {
   commandFeedback?: string | null;
@@ -35,6 +35,7 @@ export default function StatusBar({
   showDemoIndicators = false,
 }: StatusBarProps) {
   const { density, toggleDensity } = useDensity();
+  const m = useUIMessages();
   return (
     <div className="h-[22px] bg-idpxyz-statusBar flex items-center justify-between px-2 text-white text-[12px] select-none shrink-0">
       <div className="flex items-center gap-3">
@@ -70,10 +71,10 @@ export default function StatusBar({
           variant="ghost"
           size="sm"
           className="h-[18px] px-1.5 hover:bg-idpxyz-statusHover"
-          title={`List density: ${density === 'compact' ? 'Compact' : 'Comfortable'}`}
+          title={`${m.workspace.listDensity}: ${density === 'compact' ? m.workspace.densityCompact : m.workspace.densityComfortable}`}
         >
           {density === 'compact' ? <Rows4 size={12} /> : <Rows3 size={12} />}
-          <span className="capitalize">{density}</span>
+          <span>{density === 'compact' ? m.workspace.densityCompact : m.workspace.densityComfortable}</span>
         </Button>
         {rightSlot}
         {showDemoIndicators && (
