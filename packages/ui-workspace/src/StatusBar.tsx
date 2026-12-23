@@ -70,7 +70,7 @@ export default function StatusBar({
           onClick={toggleDensity}
           variant="ghost"
           size="sm"
-          className="h-[18px] px-1.5 hover:bg-idpxyz-statusHover"
+          className="h-[18px] px-1.5 text-white hover:text-white hover:bg-idpxyz-statusHover"
           title={`${m.workspace.listDensity}: ${density === 'compact' ? m.workspace.densityCompact : m.workspace.densityComfortable}`}
         >
           {density === 'compact' ? <Rows4 size={12} /> : <Rows3 size={12} />}
