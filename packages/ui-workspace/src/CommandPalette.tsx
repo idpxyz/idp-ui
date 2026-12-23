@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Command, Search } from 'lucide-react';
-import { Input, Button, useUIMessages } from '@idpxyz/ui-primitives';
+import { Input, Button, useUIMessages, type UIMessages } from '@idpxyz/ui-primitives';
 
 export interface CommandPaletteAction {
   id: string;
@@ -18,11 +18,11 @@ interface CommandPaletteProps {
   actions: CommandPaletteAction[];
 }
 
-function groupLabel(group: CommandPaletteAction['group']) {
-  if (group === 'navigation') return 'Navigation';
-  if (group === 'recent') return 'Recent Objects';
-  if (group === 'objects') return 'Objects';
-  return 'Actions';
+function groupLabel(group: CommandPaletteAction['group'], m: UIMessages) {
+  if (group === 'navigation') return m.workspace.paletteNavigation;
+  if (group === 'recent') return m.workspace.recentObjects;
+  if (group === 'objects') return m.workspace.paletteObjects;
+  return m.workspace.paletteActions;
 }
 
 export default function CommandPalette({ open, onClose, actions }: CommandPaletteProps) {
@@ -105,7 +105,7 @@ export default function CommandPalette({ open, onClose, actions }: CommandPalett
                   <div key={item.id}>
                     {showGroupLabel && (
                       <div className="px-2 py-1 text-[10px] uppercase tracking-wide text-idpxyz-textMuted">
-                        {groupLabel(item.group)}
+                        {groupLabel(item.group, m)}
                       </div>
                     )}
                     <Button

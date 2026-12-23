@@ -70,6 +70,11 @@ export interface UIMessages {
     moreActions: string;
     commandPlaceholder: string;
     noCommands: string;
+    pinTab: string;
+    unpinTab: string;
+    paletteNavigation: string;
+    paletteObjects: string;
+    paletteActions: string;
   };
   patterns: { unit: string; parcelDimensions: string; searchCountry: string; selectCountry: string };
 }
@@ -137,6 +142,11 @@ export const enUS: UIMessages = {
     moreActions: 'More Actions...',
     commandPlaceholder: 'Type a command or search object ID...',
     noCommands: 'No commands found',
+    pinTab: 'Pin Tab',
+    unpinTab: 'Unpin Tab',
+    paletteNavigation: 'Navigation',
+    paletteObjects: 'Objects',
+    paletteActions: 'Actions',
   },
   patterns: {
     unit: 'Unit',
@@ -209,6 +219,11 @@ export const zhCN: UIMessages = {
     moreActions: '更多操作…',
     commandPlaceholder: '输入命令或对象编号…',
     noCommands: '没有找到命令',
+    pinTab: '固定标签',
+    unpinTab: '取消固定',
+    paletteNavigation: '导航',
+    paletteObjects: '对象',
+    paletteActions: '操作',
   },
   patterns: {
     unit: '单位',
