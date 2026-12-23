@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { X, Maximize2, Minimize2 } from 'lucide-react';
 import { cn } from '@idpxyz/ui-utils';
 import { Badge } from './badge';
@@ -34,6 +35,7 @@ interface PanelTabBarProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 function PanelTabBar({ maximized, onMaximize, onClose, className, children, ...props }: PanelTabBarProps) {
+  const m = useUIMessages();
   return (
     <div className={cn('flex items-center justify-between h-[35px] border-b border-idpxyz-border shrink-0', className)} {...props}>
       <div className="flex items-center h-full">{children}</div>
@@ -53,7 +55,7 @@ function PanelTabBar({ maximized, onMaximize, onClose, className, children, ...p
             type="button"
             onClick={onClose}
             className="p-1 rounded hover:bg-idpxyz-hover text-idpxyz-textMuted"
-            title="Close"
+            title={m.close}
           >
             <X size={14} />
           </button>

@@ -6,6 +6,7 @@
  */
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { cn } from '@idpxyz/ui-utils';
 import { CheckCircle2, AlertCircle, Info, AlertTriangle, X } from 'lucide-react';
 
@@ -34,6 +35,7 @@ const colorMap = {
 };
 
 function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string) => void }) {
+  const m = useUIMessages();
   const Icon = iconMap[toast.variant];
 
   React.useEffect(() => {
@@ -54,7 +56,7 @@ function ToastItem({ toast, onDismiss }: { toast: Toast; onDismiss: (id: string)
         <div className="text-[12px] font-semibold">{toast.title}</div>
         {toast.description && <div className="text-[11px] text-idpxyz-textMuted mt-0.5">{toast.description}</div>}
       </div>
-      <button onClick={() => onDismiss(toast.id)} className="shrink-0 p-0.5 rounded hover:bg-idpxyz-hover" aria-label="Dismiss">
+      <button onClick={() => onDismiss(toast.id)} className="shrink-0 p-0.5 rounded hover:bg-idpxyz-hover" aria-label={m.dismiss}>
         <X size={14} className="text-idpxyz-textMuted" />
       </button>
     </div>

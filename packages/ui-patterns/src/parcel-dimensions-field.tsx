@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { cn } from '@idpxyz/ui-utils';
-import { Input } from '@idpxyz/ui-primitives';
+import { Input, useUIMessages } from '@idpxyz/ui-primitives';
 
 /** Centimetres per edge; `null` = empty field. */
 export interface ParcelDimensionsCm {
@@ -128,6 +128,7 @@ function ParcelDimensionsField({
   className,
   idPrefix = 'parcel-dim',
 }: ParcelDimensionsFieldProps) {
+  const m = useUIMessages();
   const L = labels?.length ?? 'L';
   const W = labels?.width ?? 'W';
   const H = labels?.height ?? 'H';
@@ -143,7 +144,7 @@ function ParcelDimensionsField({
     <div className={cn('flex flex-col gap-3', className)}>
       <div
         role="group"
-        aria-label="Parcel dimensions in centimetres"
+        aria-label={m.patterns.parcelDimensions}
         className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-3"
       >
         <EdgeCmInput

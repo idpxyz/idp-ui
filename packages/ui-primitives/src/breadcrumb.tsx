@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { cn } from '@idpxyz/ui-utils';
 import { ChevronRight } from 'lucide-react';
 
@@ -17,8 +18,9 @@ interface BreadcrumbProps {
 }
 
 function Breadcrumb({ items, className, separator }: BreadcrumbProps) {
+  const m = useUIMessages();
   return (
-    <nav aria-label="Breadcrumb" className={cn('flex items-center gap-1 text-[12px]', className)}>
+    <nav aria-label={m.breadcrumb} className={cn('flex items-center gap-1 text-[12px]', className)}>
       {items.map((item, i) => (
         <React.Fragment key={i}>
           {i > 0 && (separator || <ChevronRight size={12} className="text-idpxyz-textMuted shrink-0" />)}

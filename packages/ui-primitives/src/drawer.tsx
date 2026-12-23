@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden';
@@ -47,10 +48,11 @@ function Drawer({ open, onOpenChange, side = 'right', 'aria-label': ariaLabel, c
 }
 
 function DrawerHeader({ className, children, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  const m = useUIMessages();
   return (
     <div className={cn('flex items-center justify-between px-4 py-3 border-b border-idpxyz-border shrink-0', className)} {...props}>
       <div className="flex-1">{children}</div>
-      <DialogPrimitive.Close className="p-1 rounded hover:bg-idpxyz-hover text-idpxyz-textMuted" aria-label="Close">
+      <DialogPrimitive.Close className="p-1 rounded hover:bg-idpxyz-hover text-idpxyz-textMuted" aria-label={m.close}>
         <X size={16} />
       </DialogPrimitive.Close>
     </div>

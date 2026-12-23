@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useUIMessages } from './messages';
 import { ChevronsUpDown } from 'lucide-react';
 import { cn } from '@idpxyz/ui-utils';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
@@ -26,15 +27,19 @@ function MultiSelect({
   options,
   value,
   onValueChange,
-  placeholder = 'Select…',
-  searchPlaceholder = 'Search…',
-  emptyText = 'No results.',
+  placeholder,
+  searchPlaceholder,
+  emptyText,
   disabled,
   maxDisplay = 3,
   className,
   triggerClassName,
   size = 'default',
 }: MultiSelectProps) {
+  const m = useUIMessages();
+  placeholder ??= m.select.placeholder;
+  searchPlaceholder ??= m.select.searchPlaceholder;
+  emptyText ??= m.select.empty;
   const [open, setOpen] = React.useState(false);
   const [q, setQ] = React.useState('');
 

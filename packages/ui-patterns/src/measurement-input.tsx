@@ -9,6 +9,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
+  useUIMessages,
 } from '@idpxyz/ui-primitives';
 
 export interface MeasurementUnitOption {
@@ -61,6 +62,7 @@ function MeasurementInput({
   id,
   'aria-label': ariaLabel,
 }: MeasurementInputProps) {
+  const m = useUIMessages();
   const [draft, setDraft] = React.useState(() => formatAmount(amount));
 
   React.useEffect(() => {
@@ -119,7 +121,7 @@ function MeasurementInput({
         disabled={disabled}
       >
         <SelectTrigger
-          aria-label="Unit"
+          aria-label={m.patterns.unit}
           size="default"
           className={cn(
             'h-7 min-h-7 w-14 shrink-0 rounded-none border-0 border-l border-idpxyz-border/50 bg-idpxyz-hover/25 px-1.5 shadow-none',
