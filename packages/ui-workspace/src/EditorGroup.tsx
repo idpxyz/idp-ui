@@ -538,7 +538,7 @@ export default function EditorGroup({
                 size="sm"
                 className="w-full h-auto justify-start rounded-none px-3 py-1.5 text-[12px] hover:bg-idpxyz-accent hover:text-white"
               >
-                {ctxTab?.pinned ? 'Unpin Tab' : 'Pin Tab'}
+                {ctxTab?.pinned ? m.workspace.unpinTab : m.workspace.pinTab}
               </Button>
               <Button
                 onClick={() => { onReopenClosed(); setCtxMenu(null); }}
